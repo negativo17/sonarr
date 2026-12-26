@@ -27,7 +27,7 @@
 
 Name:           sonarr
 Version:        4.0.20.3014
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Automated manager and downloader for TV series
 License:        GPLv3
 URL:            https://sonarr.tv/
@@ -57,6 +57,8 @@ Requires:       firewalld-filesystem
 Requires(post): firewalld-filesystem
 Requires:       libicu
 Requires:       libmediainfo
+# Loaded at run time, OpenSSL 4 is not supported
+Requires:       libssl.so.3()(64bit)
 Requires:       sqlite
 Requires:       %{name}-selinux
 
@@ -144,6 +146,9 @@ find %{buildroot} -name "ffprobe" -exec chmod 0755 {} \;
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Dec 26 2026 Simone Caronni <negativo17@gmail.com> - 4.0.20.3014-5
+- Require OpenSSL 3.
+
 * Sat Dec 26 2026 Simone Caronni <negativo17@gmail.com> - 4.0.20.3014-4
 - Backport for ImageSharp vulnerabilities.
 
