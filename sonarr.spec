@@ -27,7 +27,7 @@
 
 Name:           sonarr
 Version:        4.0.20.3014
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Automated manager and downloader for TV series
 License:        GPLv3
 URL:            https://sonarr.tv/
@@ -38,6 +38,9 @@ Source0:        https://github.com/Sonarr/Sonarr/archive/v%{version}.tar.gz#/%{n
 Source1:        %{name}.service
 Source2:        %{name}.xml
 Source3:        %{name}.sysusers.conf
+
+# https://github.com/Sonarr/Sonarr/pull/9036 and https://github.com/Sonarr/Sonarr/pull/9217, rebased:
+Patch0:         sonarr-imagesharp.patch
 
 BuildRequires:  dotnet-sdk-%{dotnet}
 BuildRequires:  firewalld-filesystem
@@ -141,6 +144,9 @@ find %{buildroot} -name "ffprobe" -exec chmod 0755 {} \;
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Dec 26 2026 Simone Caronni <negativo17@gmail.com> - 4.0.20.3014-4
+- Backport for ImageSharp vulnerabilities.
+
 * Thu Sep 17 2026 Simone Caronni <negativo17@gmail.com> - 4.0.20.3014-3
 - Add missing requirement.
 
